@@ -2,8 +2,11 @@
 Modelling methodology for the analysis of time resolved nutron reflectance data.
 
 Python scripts developed during my thesis for the semi-automated analysis of time-dependent neutron reflectance data collected from the a working electrode during the lithium-mediated nitrogen reduction reaction. The key features implemented:
+
 Dynesty - dynamic nested sampling - to collect and compare evidence of different models
+
 HDBSCAN/UMAP - sample clustering - to find the highest probability requin in a multi-modal posterior distribution. 
+
 refnx - apply time dependence - through iterative analysis, a bias is applied from the SLD profile calculated (from the previous analysis run) from the time-adjacent datasets
 
 
