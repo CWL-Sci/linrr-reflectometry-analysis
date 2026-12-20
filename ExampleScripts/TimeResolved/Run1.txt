@@ -1,0 +1,26 @@
+#!/bin/bash
+#SBATCH --job-name=Run1
+#SBATCH --time=24:0:0
+#SBATCH --ntasks=1
+#SBATCH --mem-per-cpu=10G
+#SBATCH --cpus-per-task=8
+#SBATCH --array=1-629
+
+module load python/3.9.10-linux-centos7-cascadelake-gcc11.2.0
+source virtualenvs/vEnv2/bin/activate
+
+# Initialize an empty array
+files=()
+
+# Loop through all items (files and directories) in the specified path
+for item in /home/cwei0031/ny25_scratch2/callum//Output_Pickles/Experiments/N2Purge_A1/RunNum0/*; do
+  # Check if the current item is a regular file
+  if [ -f "$item" ]; then
+    files+=("$item") # Add the item to the array if it's a file
+  fi
+done
+current_file=${files[$SLURM_ARRAY_TASK_ID - 1]}
+
+python3 /home/cwei0031/ny25/Callum/Scripts/N2Purge_A1/Run1.py "$current_file"
+
+
